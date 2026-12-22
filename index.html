@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mila — A Magical Adventure</title>
+
+    <meta name="theme-color" content="#e99bb8">
+    <meta name="description" content="Uma aventura mágica protagonizada pela Hello Kitty!">
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/animations.css">
+</head>
+
+<body>
+
+    <!-- DECORAÇÃO DO FUNDO -->
+    <div class="background-decoration" aria-hidden="true">
+        <div class="snow snow-one">❄</div>
+        <div class="snow snow-two">❅</div>
+        <div class="snow snow-three">❄</div>
+        <div class="snow snow-four">❅</div>
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <main id="menu-screen" class="screen active">
+
+        <div class="menu-decoration menu-decoration-left">🎄</div>
+        <div class="menu-decoration menu-decoration-right">🎁</div>
+
+        <section class="menu-content">
+
+            <p class="menu-subtitle">UMA AVENTURA CHEIA DE MAGIA</p>
+
+            <h1 class="game-title">
+                Mila
+                <span>A Magical Adventure</span>
+            </h1>
+
+            <div class="title-decoration">❄ ✧ 🎀 ✧ ❄</div>
+
+            <p class="menu-description">
+                Uma aventura mágica espera por ti!
+            </p>
+
+            <div class="menu-buttons">
+
+                <button id="start-button" class="main-button">
+                    <span>▶</span> JOGAR
+                </button>
+
+                <button
+                    id="continue-button"
+                    class="secondary-button"
+                    style="display: none;"
+                >
+                    💗 Continuar aventura
+                </button>
+
+                <button id="levels-button" class="secondary-button">
+                    ✨ Escolher nível
+                </button>
+
+                <button id="collection-button" class="secondary-button">
+                    🎁 Coleção de presentes
+                </button>
+
+                <button id="settings-button" class="secondary-button">
+                    ⚙ Configurações
+                </button>
+
+            </div>
+
+            <p class="menu-footer">
+                Feito com magia e carinho ♡
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- SELEÇÃO DE NÍVEIS -->
+    <section id="levels-screen" class="screen hidden">
+
+        <div class="panel">
+
+            <button class="back-button" data-back="menu-screen">
+                ← Voltar
+            </button>
+
+            <h2>Escolhe a tua aventura</h2>
+
+            <p class="panel-description">
+                Cada nível guarda uma surpresa!
+            </p>
+
+            <div id="levels-container" class="levels-container">
+
+                <button class="level-card unlocked" data-level="0">
+                    <span class="level-icon">❄️</span>
+                    <strong>Nível 1</strong>
+                    <span>Vila Nevada</span>
+                    <small>Disponível</small>
+                </button>
+
+                <button class="level-card locked" data-level="1">
+                    <span class="level-icon">🎄</span>
+                    <strong>Nível 2</strong>
+                    <span>Floresta de Natal</span>
+                    <small>Bloqueado</small>
+                </button>
+
+                <button class="level-card locked" data-level="2">
+                    <span class="level-icon">🏰</span>
+                    <strong>Nível 3</strong>
+                    <span>Castelo Gelado</span>
+                    <small>Bloqueado</small>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COLEÇÃO -->
+    <section id="collection-screen" class="screen hidden">
+
+        <div class="panel">
+
+            <button class="back-button" data-back="menu-screen">
+                ← Voltar
+            </button>
+
+            <h2>Coleção de presentes</h2>
+
+            <p class="panel-description">
+                Recolhe presentes durante as tuas aventuras!
+            </p>
+
+            <div class="collection-counter">
+                🎁 Presentes encontrados:
+                <strong id="collection-count">0</strong>
+            </div>
+
+            <div id="collection-items" class="collection-items">
+                <div class="collection-item">🎁</div>
+                <div class="collection-item">⭐</div>
+                <div class="collection-item">🔔</div>
+                <div class="collection-item">🍬</div>
+                <div class="collection-item">🎀</div>
+                <div class="collection-item">❄️</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONFIGURAÇÕES -->
+    <section id="settings-screen" class="screen hidden">
+
+        <div class="panel">
+
+            <button class="back-button" data-back="menu-screen">
+                ← Voltar
+            </button>
+
+            <h2>Configurações</h2>
+
+            <div class="setting-row">
+                <span>🎵 Música</span>
+                <button id="music-toggle" class="toggle-button">
+                    Ligada
+                </button>
+            </div>
+
+            <div class="setting-row">
+                <span>🔊 Efeitos sonoros</span>
+                <button id="sound-toggle" class="toggle-button">
+                    Ligados
+                </button>
+            </div>
+
+            <div class="setting-row">
+                <span>❄️ Efeitos de neve</span>
+                <button id="snow-toggle" class="toggle-button">
+                    Ligados
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ÁREA DO JOGO -->
+    <section id="game-screen" class="screen hidden">
+
+        <header class="game-header">
+
+            <button id="pause-button" class="game-icon-button">
+                Ⅱ
+            </button>
+
+            <div class="game-stat">
+                🎀 <span id="lives-count">3</span>
+            </div>
+
+            <div class="game-stat">
+                ⭐ <span id="score-count">0</span>
+            </div>
+
+            <div class="game-stat">
+                🎁 <span id="gifts-count">0</span>
+            </div>
+
+            <div class="game-level">
+                NÍVEL <span id="current-level">1</span>
+            </div>
+
+        </header>
+
+        <div id="game-container" class="game-container">
+
+            <canvas id="game-canvas">
+                O teu navegador não suporta este jogo.
+            </canvas>
+
+            <div id="game-message" class="game-message hidden">
+
+                <h2 id="game-message-title">Pausa</h2>
+
+                <p id="game-message-description">
+                    A tua aventura está em pausa.
+                </p>
+
+                <button id="resume-button" class="main-button">
+                    Continuar
+                </button>
+
+                <button id="restart-button" class="secondary-button">
+                    Recomeçar
+                </button>
+
+                <button id="game-menu-button" class="secondary-button">
+                    Voltar ao menu
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="game-controls">
+
+            <div class="movement-controls">
+                <button id="left-button" class="control-button">◀</button>
+                <button id="right-button" class="control-button">▶</button>
+            </div>
+
+            <button id="jump-button" class="jump-button">
+                SALTAR ↑
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- VITÓRIA -->
+    <section id="victory-screen" class="screen hidden">
+
+        <div class="result-panel">
+
+            <div class="result-decoration">🎄 ✨ 🎁</div>
+
+            <h2>Parabéns!</h2>
+
+            <p>Conseguiste completar esta aventura!</p>
+
+            <div class="result-score">
+                ⭐ Pontuação:
+                <strong id="final-score">0</strong>
+            </div>
+
+            <button id="next-level-button" class="main-button">
+                Próximo nível →
+            </button>
+
+            <button id="victory-menu-button" class="secondary-button">
+                Voltar ao menu
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FIM DE JOGO -->
+    <section id="gameover-screen" class="screen hidden">
+
+        <div class="result-panel">
+
+            <div class="result-decoration">❄️ 🎀 ❄️</div>
+
+            <h2>Fim de jogo!</h2>
+
+            <p>Não desistas! Uma nova aventura espera por ti.</p>
+
+            <button id="try-again-button" class="main-button">
+                Tentar novamente
+            </button>
+
+            <button id="gameover-menu-button" class="secondary-button">
+                Voltar ao menu
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- CRÉDITOS -->
+    <footer class="credits">
+        Mila — A Magical Adventure · Feito com magia e carinho ♡
+    </footer>
+
+
+    <!-- SCRIPTS DO JOGO -->
+    <script src="js/audio.js" defer></script>
+    <script src="js/physics.js" defer></script>
+    <script src="js/player.js" defer></script>
+    <script src="js/collectibles.js" defer></script>
+    <script src="js/enemies.js" defer></script>
+    <script src="js/levels.js" defer></script>
+    <script src="js/interface.js" defer></script>
+    <script src="js/game.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+</body>
+</html>

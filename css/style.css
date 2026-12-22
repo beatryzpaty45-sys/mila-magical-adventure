@@ -1,0 +1,913 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --pink: #f3a5c1;
+    --pink-dark: #df719b;
+    --pink-light: #ffe4ef;
+    --red: #d94d65;
+    --cream: #fffaf5;
+    --white: #ffffff;
+    --gold: #f5c96b;
+    --text: #75465b;
+    --shadow: 0 12px 35px rgba(151, 77, 111, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #fff1f6, #ffe0ed 45%, #fff7ee);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==================================
+   TELAS GERAIS
+================================== */
+
+.screen {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ==================================
+   DECORAÇÃO
+================================== */
+
+.background-decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.snow {
+    position: absolute;
+    color: rgba(255,255,255,.9);
+    font-size: 30px;
+    animation: snowFall 9s linear infinite;
+}
+
+.snow-one { left: 10%; }
+.snow-two { left: 35%; animation-delay: 2s; }
+.snow-three { left: 70%; animation-delay: 4s; }
+.snow-four { left: 90%; animation-delay: 1s; }
+
+
+/* ==================================
+   MENU PRINCIPAL — MILA
+================================== */
+
+#menu-screen {
+    z-index: 1;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.95), transparent 55%),
+        linear-gradient(140deg, #ffe5ef, #f8b8d0 55%, #f9d6dc);
+}
+
+#menu-screen .menu-content {
+    width: min(100%, 1050px);
+    min-height: 430px;
+    max-height: 95%;
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    grid-template-rows: auto auto auto auto auto;
+    align-items: center;
+    justify-items: center;
+    gap: 12px 40px;
+
+    padding: 35px 55px;
+
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: 35px;
+    background: rgba(255,255,255,.63);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+}
+
+#menu-screen .menu-subtitle {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+#menu-screen .game-title {
+    grid-column: 1;
+    grid-row: 2;
+    font-family: 'Fredoka', sans-serif;
+    color: #d75f8e;
+    font-size: clamp(48px, 7vw, 82px);
+    line-height: 1;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 3px 4px 0 #fff;
+}
+
+#menu-screen .game-title span {
+    display: block;
+    color: #c94d66;
+    font-size: .48em;
+    margin-top: 12px;
+    line-height: 1.2;
+}
+
+#menu-screen .title-decoration {
+    grid-column: 1;
+    grid-row: 3;
+    color: var(--gold);
+    font-size: 23px;
+    margin: 5px 0;
+    letter-spacing: 8px;
+    animation: sparkle 1.2s ease-in-out infinite;
+}
+
+
+#menu-screen .menu-description {
+    grid-column: 1;
+    grid-row: 4;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#menu-screen .menu-buttons {
+    #menu-screen #continue-button {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+    grid-column: 2;
+    grid-row: 1 / 5;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+
+    justify-items: center;
+}
+
+#menu-screen .menu-buttons button:last-child {
+    grid-column: 1 / 3;
+    width: 50%;
+}
+
+/* BOTÕES ROSA E FOFINHOS */
+
+.main-button,
+.secondary-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.main-button {
+    color: white;
+    background: linear-gradient(135deg, #ec91b5, #d95f8e);
+    box-shadow: 0 6px 0 #c34e7d, 0 10px 20px rgba(217,95,142,.2);
+}
+
+.main-button span {
+    margin-right: 8px;
+}
+
+.secondary-button {
+    color: #b75d81;
+    background: linear-gradient(135deg, #ffffff, #fff0f6);
+    border: 1px solid #f6c4d7;
+    box-shadow: 0 4px 10px rgba(217,95,142,.10);
+}
+
+.main-button:hover,
+.secondary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(190,90,130,.2);
+}
+
+.main-button:active,
+.secondary-button:active {
+    transform: translateY(1px);
+}
+
+
+#menu-screen .menu-footer {
+    grid-column: 1 / 3;
+    grid-row: 5;
+    width: 100%;
+    text-align: center;
+    color: #c47b98;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.menu-subtitle {
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.menu-decoration {
+    position: absolute;
+    font-size: clamp(45px, 8vw, 95px);
+    opacity: .8;
+    animation: float 4s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.menu-decoration-left {
+    left: 2%;
+    bottom: 5%;
+}
+
+.menu-decoration-right {
+    right: 3%;
+    top: 5%;
+    animation-delay: 1s;
+}
+
+/* ==================================
+   PAINÉIS
+================================== */
+
+.panel,
+.result-panel {
+    width: min(100%, 1050px);
+    max-height: 92%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    position: relative;
+    padding: 30px 45px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.93);
+    border: 2px solid #fff;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.panel h2,
+.result-panel h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #d75f8e;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 8px 0;
+}
+
+.panel-description {
+    color: #a8798c;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.back-button {
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    color: #c45c83;
+    background: #fff0f6;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+/* ==================================
+   NÍVEIS
+================================== */
+
+.levels-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.level-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 175px;
+    padding: 15px 10px;
+    border-radius: 22px;
+    border: 2px solid #f7c7d9;
+    background: #fff5f9;
+    color: var(--text);
+    transition: transform .2s, background .2s;
+}
+
+.level-card.unlocked {
+    cursor: pointer;
+}
+
+.level-card.unlocked:hover {
+    transform: translateY(-5px);
+    background: #ffe8f1;
+}
+
+.level-card.locked {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.level-icon {
+    font-size: 36px;
+}
+
+.level-card strong {
+    color: #d75f8e;
+    font-size: 15px;
+}
+
+.level-card small {
+    color: #b77991;
+}
+
+/* ==================================
+   COLEÇÃO
+================================== */
+
+.collection-counter {
+    display: inline-block;
+    background: #fff0f6;
+    border-radius: 15px;
+    padding: 10px 22px;
+    margin: 12px 0 20px;
+    font-weight: 600;
+}
+
+.collection-counter strong {
+    color: #d75f8e;
+    font-size: 20px;
+}
+
+.collection-items {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.collection-item {
+    min-height: 85px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #fff4f8;
+    border: 2px dashed #edb4cb;
+    font-size: 32px;
+}
+
+/* ==================================
+   CONFIGURAÇÕES
+================================== */
+
+#settings-screen .panel {
+    max-width: 850px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f6dce7;
+    font-weight: 700;
+}
+
+.toggle-button {
+    min-width: 100px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    color: white;
+    background: #df83a6;
+    font-weight: 700;
+}
+
+/* ==================================
+   JOGO — ECRÃ INTEIRO
+================================== */
+
+#game-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0;
+    background: #cce9fa;
+    animation: none !important;
+}
+
+#game-screen.active {
+    display: flex;
+}
+
+/* ==================================
+   CENÁRIO E CANVAS
+================================== */
+
+.game-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    overflow: hidden;
+    border: none;
+    border-radius: 0;
+    background: #cce9fa;
+    box-shadow: none;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: fill;
+    touch-action: none;
+}
+
+/* ==================================
+   HUD
+================================== */
+
+.game-header {
+    position: absolute;
+    z-index: 5;
+    top: max(12px, env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 0 18px;
+    pointer-events: none;
+}
+
+.game-stat,
+.game-level,
+.game-icon-button {
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(255,255,255,.95);
+    padding: 9px 14px;
+    border-radius: 15px;
+    color: #b75d81;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(100,100,150,.08);
+    backdrop-filter: blur(8px);
+}
+
+.game-icon-button {
+    font-size: 20px;
+    pointer-events: auto;
+}
+
+/* ==================================
+   MENSAGEM E PAUSA
+================================== */
+
+.game-message {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(255,242,248,.92);
+    backdrop-filter: blur(7px);
+}
+
+.game-message h2 {
+    color: #d75f8e;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 40px;
+}
+
+.game-message .main-button,
+.game-message .secondary-button {
+    max-width: 230px;
+}
+
+/* ==================================
+   CONTROLOS
+================================== */
+
+.game-controls {
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    right: 0;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 25px;
+    pointer-events: none;
+}
+
+.movement-controls {
+    display: flex;
+    gap: 14px;
+    pointer-events: auto;
+}
+
+.control-button,
+.jump-button {
+    color: white;
+    background: linear-gradient(135deg, #e99abb, #d66b96);
+    box-shadow: 0 5px 0 #bd527d;
+    border: 2px solid rgba(255,255,255,.7);
+    border-radius: 18px;
+    font-weight: 700;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: auto;
+}
+
+.control-button {
+    width: 68px;
+    height: 60px;
+    font-size: 27px;
+}
+
+.jump-button {
+    min-width: 115px;
+    padding: 19px 25px;
+    font-size: 15px;
+}
+
+.control-button:active,
+.jump-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #bd527d;
+}
+
+/* ==================================
+   VITÓRIA E DERROTA
+================================== */
+
+.result-panel {
+    max-width: 850px;
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    align-items: center;
+    column-gap: 25px;
+    padding: 35px 50px;
+}
+
+.result-decoration {
+    grid-row: span 4;
+    font-size: 65px;
+}
+
+.result-panel h2 {
+    margin: 0;
+}
+
+.result-panel p {
+    margin: 8px 0 15px;
+    line-height: 1.5;
+}
+
+.result-score {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 15px;
+    background: #fff1f6;
+    font-weight: 600;
+}
+
+.result-score strong {
+    color: #d75f8e;
+    font-size: 22px;
+}
+
+.result-panel button {
+    display: block;
+    max-width: 300px;
+    margin: 7px auto;
+}
+
+/* ==================================
+   CRÉDITOS
+================================== */
+
+.credits {
+    position: fixed;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #c47b98;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* ==================================
+   COMPUTADOR
+================================== */
+
+@media (min-width: 900px) {
+    .game-header {
+        padding: 0 30px;
+    }
+
+    .game-controls {
+        padding: 0 35px;
+    }
+
+    .control-button {
+        width: 75px;
+        height: 65px;
+    }
+
+    .jump-button {
+        min-width: 135px;
+        padding: 21px 30px;
+    }
+}
+
+/* ==================================
+   ECRÃS PEQUENOS
+================================== */
+
+@media (max-width: 700px) {
+    .menu-content {
+        gap: 15px;
+        padding: 25px 30px 35px;
+    }
+
+    .menu-subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .game-title {
+        font-size: clamp(34px, 8vw, 55px);
+    }
+
+    .menu-description {
+        font-size: 12px;
+    }
+
+    .menu-buttons {
+        gap: 9px;
+    }
+
+    .main-button,
+    .secondary-button {
+        min-height: 42px;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .panel,
+    .result-panel {
+        padding: 45px 20px 20px;
+    }
+
+    .levels-container {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .level-card {
+        min-height: 130px;
+        padding: 8px 4px;
+        gap: 5px;
+        border-radius: 14px;
+    }
+
+    .level-icon {
+        font-size: 25px;
+    }
+
+    .level-card strong {
+        font-size: 11px;
+    }
+
+    .level-card span:not(.level-icon),
+    .level-card small {
+        font-size: 9px;
+    }
+
+    .collection-items {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .collection-item {
+        min-height: 55px;
+        font-size: 24px;
+    }
+
+    .setting-row {
+        padding: 10px 5px;
+        font-size: 13px;
+    }
+
+    .game-header {
+        gap: 5px;
+        padding: 0 8px;
+    }
+
+    .game-stat,
+    .game-level,
+    .game-icon-button {
+        padding: 7px 9px;
+        font-size: 11px;
+        border-radius: 11px;
+    }
+
+    .game-controls {
+        padding: 0 12px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+    }
+
+    .movement-controls {
+        gap: 9px;
+    }
+
+    .control-button {
+        width: 54px;
+        height: 49px;
+        border-radius: 14px;
+        font-size: 22px;
+    }
+
+    .jump-button {
+        min-width: 95px;
+        padding: 15px 13px;
+        font-size: 12px;
+        border-radius: 14px;
+    }
+
+    .result-panel {
+        column-gap: 10px;
+    }
+
+    .result-decoration {
+        font-size: 40px;
+    }
+
+    .result-panel h2 {
+        font-size: 28px;
+    }
+
+    .result-panel p {
+        font-size: 12px;
+    }
+}
+
+/* ==================================
+   TELEMÓVEL — TODAS AS TELAS HORIZONTAIS
+================================== */
+
+@media (orientation: portrait) and (max-width: 900px) {
+
+    .screen.active {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+
+        width: 100dvh;
+        height: 100dvw;
+        min-height: 0;
+
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center center;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #game-screen.active {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+
+        width: 100dvh;
+        height: 100dvw;
+        min-height: 0;
+
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center center;
+
+        overflow: hidden;
+    }
+
+    .background-decoration,
+    .credits {
+        display: none;
+    }
+}
+
+/* ==================================
+   ACESSIBILIDADE
+================================== */
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        opacity: 0.35;
+        transform: scale(1.15);
+        filter: brightness(1.5);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

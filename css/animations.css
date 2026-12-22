@@ -1,0 +1,181 @@
+
+/* ==================================
+   ANIMAÇÕES — HELLO KITTY CHRISTMAS
+================================== */
+
+/* NEVE A CAIR */
+
+@keyframes snowFall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ELEMENTOS FLUTUANTES */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* BRILHO SUAVE */
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ENTRADA DAS TELAS
+   Apenas opacidade para não interferir
+   com a rotação horizontal do telemóvel.
+*/
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.screen.active {
+    animation: screenEnter 0.5s ease both;
+}
+
+/* BOTÕES */
+
+@keyframes buttonPulse {
+    0%, 100% {
+        box-shadow:
+            0 6px 0 #c34e7d,
+            0 10px 20px rgba(217, 95, 142, .2);
+    }
+
+    50% {
+        box-shadow:
+            0 6px 0 #c34e7d,
+            0 12px 30px rgba(217, 95, 142, .4);
+    }
+}
+
+.main-button {
+    animation: buttonPulse 2.5s ease-in-out infinite;
+}
+
+/* TÍTULO */
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 3px 4px 0 #fff;
+    }
+
+    50% {
+        text-shadow:
+            3px 4px 0 #fff,
+            0 0 18px rgba(255, 255, 255, .9);
+    }
+}
+
+.game-title {
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+/* PRESENTES */
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.collection-item {
+    animation: giftBounce 3s ease-in-out infinite;
+}
+
+.collection-item:nth-child(even) {
+    animation-delay: 0.7s;
+}
+
+/* BRILHOS */
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.title-decoration {
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+/* RESULTADOS */
+
+@keyframes celebration {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.result-panel {
+    animation: celebration 0.6s ease both;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
