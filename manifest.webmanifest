@@ -1,7 +1,7 @@
 
 {
-    "name": "Mila — A Magical Adventure",
-    "short_name": "Mila",
+    "name": "MILA",
+    "short_name": "MILA",
     "description": "Uma aventura mágica com a Hello Kitty por mundos encantados!",
     "start_url": "./index.html",
     "display": "standalone",
