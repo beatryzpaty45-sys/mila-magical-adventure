@@ -347,5 +347,14 @@
     <script src="js/menu.js" defer></script>
     <script src="js/main.js" defer></script>
 
+    <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("MILA offline ativado! 🎀"))
+            .catch(error => console.error("Erro no modo offline:", error));
+    });
+}
+</script>
 </body>
 </html>
