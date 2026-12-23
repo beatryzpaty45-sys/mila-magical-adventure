@@ -44,32 +44,38 @@ const AudioManager = {
         this.initialized = true;
     },
 
-    
-async unlock() {
-    this.init();
+    async unlock() {
+        this.init();
 
-    if (!this.audioContext) return;
+        if (!this.audioContext) return;
 
-    try {
-        await this.audioContext.resume();
+        try {
+            if (this.audioContext.state !== "running") {
+                await this.audioContext.resume();
+            }
 
-        // Pequeno som silencioso para ajudar a desbloquear o áudio.
-        const oscillator = this.audioContext.createOscillator();
-        const gain = this.audioContext.createGain();
+            if (this.audioContext.state === "running") {
+                const oscillator = this.audioContext.createOscillator();
+                const gain = this.audioContext.createGain();
 
-        gain.gain.value = 0.00001;
+                gain.gain.setValueAtTime(
+                    0.001,
+                    this.audioContext.currentTime
+                );
 
-        oscillator.connect(gain);
-        gain.connect(this.audioContext.destination);
+                oscillator.connect(gain);
+                gain.connect(this.masterGain);
 
-        oscillator.start();
-        oscillator.stop(this.audioContext.currentTime + 0.01);
+                oscillator.start();
+                oscillator.stop(
+                    this.audioContext.currentTime + 0.05
+                );
+            }
 
-    } catch (error) {
-        console.warn("Não foi possível desbloquear o áudio:", error);
-    }
-},
-
+        } catch (error) {
+            console.warn("Erro ao ativar áudio:", error);
+        }
+    },
 
     playTone(frequency, duration = 0.15, type = "sine", volume = 0.3) {
         if (!this.soundEnabled) return;
