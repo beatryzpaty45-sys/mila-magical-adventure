@@ -52,6 +52,7 @@ const AudioManager = {
         try {
             if (this.audioContext.state !== "running") {
                 await this.audioContext.resume();
+                console.log("Estado do áudio:", this.audioContext.state);
             }
 
             if (this.audioContext.state === "running") {
