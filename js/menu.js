@@ -11,8 +11,7 @@ const Menu = {
 
     bindButtons() {
         if (this.startButton) {
-            this.startButton.addEventListener("click", async () => {
-    await AudioManager.unlock();
+          this.startButton.addEventListener("click", () => {
     this.startGame();
 });
         }
